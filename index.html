@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maafin Aku Ya ❤️</title>
+
+<style>
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #ffd6e7, #fff0f6);
+        overflow: hidden;
+    }
+
+    .card {
+        width: 90%;
+        max-width: 420px;
+        background: rgba(255,255,255,0.9);
+        padding: 30px 25px;
+        border-radius: 25px;
+        text-align: center;
+        box-shadow: 0 15px 40px rgba(180, 70, 110, 0.2);
+        position: relative;
+        z-index: 2;
+    }
+
+    .heart {
+        font-size: 65px;
+        animation: beat 1s infinite;
+    }
+
+    @keyframes beat {
+        50% {
+            transform: scale(1.15);
+        }
+    }
+
+    h1 {
+        color: #d6336c;
+        margin: 10px 0;
+    }
+
+    p {
+        color: #555;
+        line-height: 1.6;
+        font-size: 15px;
+    }
+
+    .buttons {
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+        margin-top: 25px;
+        position: relative;
+        min-height: 55px;
+    }
+
+    button {
+        border: none;
+        padding: 14px 20px;
+        border-radius: 30px;
+        font-size: 15px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    #yes {
+        background: #ff4f87;
+        color: white;
+    }
+
+    #no {
+        background: #ddd;
+        color: #444;
+    }
+
+    #no.blur {
+        filter: blur(7px);
+        opacity: 0.35;
+    }
+
+    #message {
+        display: none;
+        margin-top: 20px;
+        font-size: 18px;
+        color: #d6336c;
+        font-weight: bold;
+    }
+
+    .floating {
+        position: absolute;
+        font-size: 22px;
+        animation: float 5s linear infinite;
+        opacity: 0.6;
+    }
+
+    @keyframes float {
+        from {
+            transform: translateY(100vh);
+        }
+        to {
+            transform: translateY(-120px);
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="floating" style="left:10%; animation-delay:0s;">❤️</div>
+<div class="floating" style="left:30%; animation-delay:2s;">💗</div>
+<div class="floating" style="left:55%; animation-delay:1s;">💕</div>
+<div class="floating" style="left:80%; animation-delay:3s;">❤️</div>
+
+<div class="card">
+
+    <div class="heart">❤️</div>
+
+    <h1>Maafin Aku Ya...</h1>
+
+    <p>
+        Aku sadar mungkin aku udah bikin kamu kecewa,
+        kesel, atau bahkan sakit hati.
+        <br><br>
+        Aku bener-bener minta maaf.
+        Aku nggak bermaksud buat bikin semuanya jadi seperti ini.
+        <br><br>
+        Aku bakal berusaha buat memperbaiki kesalahan aku
+        dan jadi lebih baik lagi.
+        <br><br>
+        Jadi... kamu mau maafin aku? 🥺
+    </p>
+
+    <div class="buttons">
+        <button id="yes" onclick="forgiven()">
+            Iya, dimaafin ❤️
+        </button>
+
+        <button id="no" onclick="notForgiven()">
+            Enggak dimaafin 😤
+        </button>
+    </div>
+
+    <div id="message"></div>
+
+</div>
+
+<script>
+let blurLevel = 0;
+
+function forgiven() {
+    const message = document.getElementById("message");
+
+    message.style.display = "block";
+    message.innerHTML =
+        "YEAYYY 😭❤️ Makasih udah maafin aku. Aku sayang kamu ❤️";
+
+    document.getElementById("yes").style.display = "none";
+    document.getElementById("no").style.display = "none";
+}
+
+function notForgiven() {
+    const no = document.getElementById("no");
+    const message = document.getElementById("message");
+
+    blurLevel++;
+
+    if (blurLevel <= 5) {
+        no.classList.add("blur");
+        no.style.filter = `blur(${blurLevel * 4}px)`;
+
+        message.style.display = "block";
+
+        const texts = [
+            "Yakin nggak mau maafin? 🥺",
+            "Serius nih? 😭",
+            "Coba pikir-pikir lagi... 🥹",
+            "Tombolnya mulai nggak kelihatan tuh 😭",
+            "Udah blur tuh, mending pencet iya ❤️"
+        ];
+
+        message.innerHTML = texts[blurLevel - 1];
+    } else {
+        message.style.display = "block";
+        message.innerHTML =
+            "Tombol 'enggak' udah menghilang 😭❤️ Sekarang tinggal maafin aku aja.";
+        no.style.display = "none";
+    }
+}
+</script>
+
+</body>
+</html>
